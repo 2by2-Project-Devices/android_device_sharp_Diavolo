@@ -14,6 +14,7 @@ dalvik.vm.dex2oat64.enabled=true
 
 # Display
 ro.qualcomm.cabl=0
+sys.brightness.disable_gamma_conversion=true
 
 # Graphics
 persist.demo.hdmirotationlock=false
