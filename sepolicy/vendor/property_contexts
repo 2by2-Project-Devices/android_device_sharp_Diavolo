@@ -1,2 +1,5 @@
+# Camera
+persist.camera.                                           u:object_r:camera_prop:s0
+
 # Trusted execution environment
 vendor.sys.listeners.reg                                  u:object_r:vendor_tee_listener_prop:s0

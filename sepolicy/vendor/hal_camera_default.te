@@ -1,0 +1,2 @@
+# Allow hal_camera_default to allocate the buffers of its streams
+hal_client_domain(hal_camera_default, hal_graphics_allocator)

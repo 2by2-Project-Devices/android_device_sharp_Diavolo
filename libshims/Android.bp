@@ -1,0 +1,11 @@
+//
+// SPDX-FileCopyrightText: 2by2 Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_library_shared {
+    name: "android.frameworks.sensorservice@1.0_types",
+    srcs: ["sensorservice_types.cpp"],
+    shared_libs: ["android.frameworks.sensorservice@1.0"],
+    vendor: true,
+}

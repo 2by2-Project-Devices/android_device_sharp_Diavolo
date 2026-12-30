@@ -42,3 +42,13 @@ at the values of the stock ROM and have to match each other:
 Everything comes from the stock ROM unless a comment in
 `proprietary-files.txt` names another source. The stock ROM uses Linux 4.4, so
 some of its blobs do not work with the 4.19 kernel.
+
+## Camera
+
+- The camera stack is the 32-bit mm-camera of the stock ROM. The kernel needs
+  `CONFIG_MSMB_CAMERA_SHARP` for its ioctls and `CONFIG_ION_LEGACY` for its
+  buffers.
+- Back: `ov16880_sp`. Front: `ov8856_sp`. The other sensors in the stock ROM
+  belong to reference boards.
+- `persist.camera.HAL3.enabled` has to be 1. The HAL1 part allocates
+  `GraphicBuffer` with the size it had in Android 8.0 and would write past it.

@@ -41,7 +41,75 @@ blob_fixups: blob_fixups_user_type = {
     # another property. This name fits into both.
     'vendor/bin/qseecomd': blob_fixup()
         .binary_regex_replace(b'vendor\\.sys\\.listeners\\.registered\x00', b'vendor.sys.listeners.reg\x00\x00\x00\x00\x00\x00\x00\x00'),
-    ('vendor/lib/libznr.so', 'vendor/lib/soundfx/libznrwrapper.so'): blob_fixup()
+    'vendor/lib/hw/camera.sdm660.so': blob_fixup()
+        .add_needed('android.frameworks.sensorservice@1.0_types.so')
+        .add_needed('libui_shim.so')
+        .remove_needed('libhidltransport.so')
+        .binary_regex_replace(b'/data/misc/camera', b'/data/vendor/qcam'),
+    'vendor/lib/libarcsoft_smart_denoise.so': blob_fixup()
+        .patchelf_version('0_9')
+        .remove_needed('libandroid.so')
+        .replace_needed('libstdc++.so', 'libstdc++_vendor.so'),
+    # The FastRPC libraries that work with this kernel have no symbol versions.
+    'vendor/lib/libfastcvadsp_stub.so': blob_fixup()
+        .clear_symbol_version('remote_handle_close')
+        .clear_symbol_version('remote_handle_invoke')
+        .clear_symbol_version('remote_handle_open'),
+    'vendor/lib/libseemore.so': blob_fixup()
+        .clear_symbol_version('remote_handle_close')
+        .clear_symbol_version('remote_handle_invoke')
+        .clear_symbol_version('remote_handle_open')
+        .replace_needed('libstdc++.so', 'libstdc++_vendor.so'),
+    (
+        'vendor/lib/libCipo_ae.so',
+        'vendor/lib/libCipo_awb.so',
+        'vendor/lib/libchromaflash.so',
+        'vendor/lib/libdualcameraddm.so',
+        'vendor/lib/libmmcamera_hdr_gb_lib.so',
+        'vendor/lib/liboptizoom.so',
+        'vendor/lib/librunADILZ_YUV.so',
+        'vendor/lib/libts_detected_face_hal.so',
+        'vendor/lib/libts_face_beautify_hal.so',
+        'vendor/lib/libvideobokeh.so',
+        'vendor/lib/libvidhance.so',
+    ): blob_fixup()
+        .patchelf_version('0_9')
+        .replace_needed('libstdc++.so', 'libstdc++_vendor.so'),
+    # Vendor cannot write to /data/misc. The new name has the same length.
+    (
+        'vendor/lib/libmm-qcamera.so',
+        'vendor/lib/libmmcamera2_c2d_module.so',
+        'vendor/lib/libmmcamera2_cpp_module.so',
+        'vendor/lib/libmmcamera2_iface_modules.so',
+        'vendor/lib/libmmcamera2_imglib_modules.so',
+        'vendor/lib/libmmcamera2_isp_modules.so',
+        'vendor/lib/libmmcamera2_mct.so',
+        'vendor/lib/libmmcamera2_pproc_modules.so',
+        'vendor/lib/libmmcamera2_q3a_core.so',
+        'vendor/lib/libmmcamera2_sensor_modules.so',
+        'vendor/lib/libmmcamera2_stats_algorithm.so',
+        'vendor/lib/libmmcamera_dbg.so',
+        'vendor/lib/libmmcamera_hvx_grid_sum.so',
+        'vendor/lib/libmmcamera_imglib.so',
+        'vendor/lib/libmmcamera_interface.so',
+        'vendor/lib/libmmcamera_isp_mesh_rolloff44.so',
+        'vendor/lib/libmmcamera_pdaf.so',
+        'vendor/lib/libmmcamera_pdafcamif.so',
+        'vendor/lib/libmmcamera_tintless_algo.so',
+        'vendor/lib/libmmcamera_tintless_bg_pca_algo.so',
+        'vendor/lib/libmmcamera_tuning.so',
+        'vendor/lib/libshmmcamera_debug.so',
+    ): blob_fixup()
+        .binary_regex_replace(b'/data/misc/camera', b'/data/vendor/qcam'),
+    'vendor/lib/libmmcamera2_stats_modules.so': blob_fixup()
+        .remove_needed('libhidltransport.so')
+        .binary_regex_replace(b'/data/misc/camera', b'/data/vendor/qcam'),
+    'vendor/lib/libmmcamera_bokeh.so': blob_fixup()
+        .remove_needed('libgui.so')
+        .binary_regex_replace(b'/data/misc/camera', b'/data/vendor/qcam'),
+    'vendor/lib/libmmcamera_ppeiscore.so': blob_fixup()
+        .remove_needed('libgui.so'),
+    ('vendor/lib/libmmcamera_faceproc.so', 'vendor/lib/libznr.so', 'vendor/lib/soundfx/libznrwrapper.so'): blob_fixup()
         .add_needed('liblog.so')
         .clear_symbol_version('__aeabi_memcpy')
         .clear_symbol_version('__aeabi_memset')
