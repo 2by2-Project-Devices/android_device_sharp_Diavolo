@@ -285,6 +285,14 @@ service vendor.qrtr-ns /vendor/bin/qrtr-ns -f
 service vendor.shrmts_usr /vendor/bin/shrmts_usr
     class core
 
+service vendor.uimd /vendor/bin/uimd
+    class late_start
+    user root
+    group radio
+
+on property:vendor.uim.i=1
+    restart vendor.uimd
+
 on property:sys.boot_completed=1
     # Set IO scheduler to BFQ
     write /sys/block/mmcblk0/queue/scheduler bfq

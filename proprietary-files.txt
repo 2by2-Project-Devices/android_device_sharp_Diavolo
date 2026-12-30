@@ -587,6 +587,10 @@ vendor/radio/qcril_database/upgrade/9_version_update_ecc_table.sql|4701219a79190
 # partition through this service and crashes when nobody answers.
 odm/bin/shrmts_usr:vendor/bin/shrmts_usr
 
+# Radio (UIM)
+# The modem of SHARP keeps the SIM slot off until this service asks for it.
+odm/bin/uimd:vendor/bin/uimd
+
 # Radio (IMS interfaces) - from DDV_sprout (00WW_3_690_SP07)
 vendor/lib64/vendor.qti.hardware.radio.ims@1.0.so|c8fb9453407ca3086b079c7d6c505fa1f3cd24f6
 vendor/lib64/vendor.qti.hardware.radio.ims@1.1.so|a524969ab3a03182b4199fcd315971a2b80b6eb4

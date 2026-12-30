@@ -1,2 +1,3 @@
 type shdiag_partition_device, dev_type;
 type shtps_device, dev_type;
+type snfc_en_device, dev_type;

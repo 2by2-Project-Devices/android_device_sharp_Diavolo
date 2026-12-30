@@ -1,0 +1,12 @@
+# QMI service that has the modem turn on the SIM
+type uimd, domain;
+type uimd_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(uimd)
+
+allow uimd snfc_en_device:chr_file rw_file_perms;
+
+allow uimd self:{ socket qipcrtr_socket } create_socket_perms;
+allowxperm uimd self:{ socket qipcrtr_socket } ioctl msm_sock_ipc_ioctls;
+
+get_prop(uimd, bootloader_prop)
+set_prop(uimd, vendor_uimd_prop)

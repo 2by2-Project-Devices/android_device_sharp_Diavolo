@@ -10,7 +10,9 @@
 /dev/block/platform/soc/c0c4000\.sdhci/by-name/shdiag     u:object_r:shdiag_partition_device:s0
 
 # Radio
+/dev/snfc_en                                              u:object_r:snfc_en_device:s0
 /vendor/bin/shrmts_usr                                    u:object_r:shrmts_usr_exec:s0
+/vendor/bin/uimd                                          u:object_r:uimd_exec:s0
 
 # Sensors
 /sys/devices/virtual/input/input[0-9]+/als_delay          u:object_r:sysfs_sensors:s0

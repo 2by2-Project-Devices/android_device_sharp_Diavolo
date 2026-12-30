@@ -41,6 +41,10 @@ blob_fixups: blob_fixups_user_type = {
     # another property. This name fits into both.
     'vendor/bin/qseecomd': blob_fixup()
         .binary_regex_replace(b'vendor\\.sys\\.listeners\\.registered\x00', b'vendor.sys.listeners.reg\x00\x00\x00\x00\x00\x00\x00\x00'),
+    # Vendor cannot set ril.*. The new names have the same length.
+    'vendor/bin/uimd': blob_fixup()
+        .binary_regex_replace(b'ril\\.uim\\.init\x00', b'vendor.uim.i\x00')
+        .binary_regex_replace(b'ril\\.uim\\.det\x00', b'vendor.uimd\x00'),
     'vendor/lib/hw/camera.sdm660.so': blob_fixup()
         .add_needed('android.frameworks.sensorservice@1.0_types.so')
         .add_needed('libui_shim.so')
