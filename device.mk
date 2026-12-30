@@ -16,6 +16,14 @@ PRODUCT_COMPATIBLE_PROPERTY_OVERRIDE := true
 TARGET_SCREEN_HEIGHT := 2032
 TARGET_SCREEN_WIDTH := 1080
 
+# Cgroup and task_profiles
+PRODUCT_COPY_FILES += \
+    system/core/libprocessgroup/profiles/cgroups_28.json:$(TARGET_COPY_OUT_VENDOR)/etc/cgroups.json \
+    system/core/libprocessgroup/profiles/task_profiles_28.json:$(TARGET_COPY_OUT_VENDOR)/etc/task_profiles.json
+
+# DebugFS
+PRODUCT_SET_DEBUGFS_RESTRICTIONS := true
+
 # fastbootd
 # The bootloader stays locked, allow flashing from fastbootd anyway.
 $(call soong_config_set_bool,fastbootd,bypass_lock_state,true)
@@ -24,7 +32,14 @@ $(call soong_config_set_bool,fastbootd,bypass_lock_state,true)
 PRODUCT_PACKAGES += \
     fstab.qcom \
     fstab.qcom.ramdisk \
-    init.qcom.recovery.rc
+    fstab.zram \
+    init.qcom.post_boot.sh \
+    init.qcom.rc \
+    init.qcom.recovery.rc \
+    init.qcom.sh \
+    init.qcom.usb.rc \
+    init.qcom.usb.sh \
+    ueventd.qcom.rc
 
 $(call soong_config_set,libinit,vendor_init_lib,//$(LOCAL_PATH):libinit_Diavolo)
 
