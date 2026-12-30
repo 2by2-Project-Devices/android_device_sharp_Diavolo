@@ -5,6 +5,9 @@
 /dev/shtpsif                                              u:object_r:shtps_device:s0
 /dev/shub_io_[a-z]+                                       u:object_r:sensors_device:s0
 
+# Fingerprint
+/data/vendor/fingerprint(/.*)?                            u:object_r:fingerprint_vendor_data_file:s0
+
 # Keymaster
 /vendor/bin/hw/android\.hardware\.keymaster@3\.0-service\.diavolo u:object_r:hal_keymaster_qti_exec:s0
 

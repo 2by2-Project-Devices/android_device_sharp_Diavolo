@@ -1,0 +1,11 @@
+# App that locks the FeliCa chip. The stock ROM runs it in the nfc domain.
+type felica_lock_app, domain, coredomain;
+app_domain(felica_lock_app)
+
+allow felica_lock_app { app_api_service nfc_service }:service_manager find;
+
+allow felica_lock_app privapp_data_file:dir create_dir_perms;
+allow felica_lock_app privapp_data_file:file create_file_perms;
+
+# SystemProperties.set() throws when it fails, which would stop the app
+set_prop(felica_lock_app, nfc_prop)

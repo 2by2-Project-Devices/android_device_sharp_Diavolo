@@ -1,0 +1,2 @@
+# Allow rfs_access to reach its directories in /mnt/vendor/persist
+allow rfs_access persist_file:dir search;

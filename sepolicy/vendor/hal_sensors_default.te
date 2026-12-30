@@ -1,2 +1,5 @@
 # Allow hal_sensors_default to access the sensor hub
 allow hal_sensors_default sensors_device:chr_file rw_file_perms;
+
+# Allow hal_sensors_default to write to the input devices of its sensors
+allow hal_sensors_default input_device:chr_file rw_file_perms;

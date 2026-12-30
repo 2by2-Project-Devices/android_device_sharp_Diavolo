@@ -1,0 +1,2 @@
+# Allow hal_bluetooth_qti to reach its directory in /mnt/vendor/persist
+allow hal_bluetooth_qti persist_file:dir search;

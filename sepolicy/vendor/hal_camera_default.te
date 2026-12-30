@@ -1,2 +1,8 @@
 # Allow hal_camera_default to allocate the buffers of its streams
 hal_client_domain(hal_camera_default, hal_graphics_allocator)
+
+# Allow hal_camera_default to reach its directories in /mnt/vendor/persist
+allow hal_camera_default persist_file:dir search;
+
+# The camera HAL checks if the boot animation has ended
+get_prop(hal_camera_default, bootanim_system_prop)

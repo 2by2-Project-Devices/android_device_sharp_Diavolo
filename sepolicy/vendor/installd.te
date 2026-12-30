@@ -1,0 +1,2 @@
+# Allow installd to get the quota of /vendor/dsp
+allow installd adsprpcd_file:filesystem quotaget;

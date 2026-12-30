@@ -1,0 +1,2 @@
+# Allow hal_usb_qti to read the state of the USB device controller
+r_dir_file(hal_usb_qti, sysfs_udc)

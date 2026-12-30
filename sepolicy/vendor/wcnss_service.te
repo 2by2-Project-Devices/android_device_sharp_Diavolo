@@ -1,0 +1,3 @@
+# Allow wcnss_service to read the calibration data in /mnt/vendor/persist
+allow wcnss_service persist_file:dir search;
+allow wcnss_service persist_file:file r_file_perms;

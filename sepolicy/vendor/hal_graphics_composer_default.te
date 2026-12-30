@@ -1,0 +1,2 @@
+# Allow hal_graphics_composer_default to reach its directory in /mnt/vendor/persist
+allow hal_graphics_composer_default persist_file:dir search;

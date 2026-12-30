@@ -1,6 +1,9 @@
 # Camera
 persist.camera.                                           u:object_r:camera_prop:s0
 
+# Charger
+persist.chg.                                              u:object_r:vendor_hvdcp_opti_prop:s0
+
 # Radio
 vendor.uim.i                                              u:object_r:vendor_uimd_prop:s0
 vendor.uimd                                               u:object_r:vendor_uimd_prop:s0
