@@ -31,10 +31,10 @@ $(call soong_config_set,libinit,vendor_init_lib,//$(LOCAL_PATH):libinit_Diavolo)
 $(call soong_config_set_bool,libion,legacy_impl,true)
 
 # Partitions
-PRODUCT_BUILD_CACHE_IMAGE := false
-# Needed as long as BOARD_SYSTEMIMAGE_PARTITION_SIZE is not set. The kernel
-# rules depend on the file list of the system image.
-PRODUCT_BUILD_SYSTEM_IMAGE := true
+PRODUCT_PACKAGES += \
+    vendor_bt_firmware_mountpoint \
+    vendor_dsp_mountpoint \
+    vendor_firmware_mnt_mountpoint
 
 # Screen density
 PRODUCT_AAPT_CONFIG := normal

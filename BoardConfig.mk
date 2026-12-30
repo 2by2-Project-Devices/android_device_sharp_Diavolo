@@ -27,6 +27,9 @@ TARGET_NO_BOOTLOADER := true
 # Display
 TARGET_SCREEN_DENSITY := 480
 
+# Filesystem
+TARGET_FS_CONFIG_GEN := $(DEVICE_PATH)/config.fs
+
 # Kernel
 BOARD_BOOT_HEADER_VERSION := 0
 BOARD_KERNEL_BASE := 0x00000000
@@ -58,16 +61,28 @@ TARGET_KERNEL_CONFIG := vendor/sdm660-perf_defconfig vendor/sharp/diavolo.config
 # Media
 TARGET_USES_ION := true
 
+# Metadata
+# The partition is too small for a filesystem, /metadata is a tmpfs.
+BOARD_USES_METADATA_PARTITION := true
+
 # Partitions
-# The sizes of the other partitions are unknown so far, because the stock dump
-# has no partition table.
 BOARD_BOOTIMAGE_PARTITION_SIZE := 67108864
 BOARD_RECOVERYIMAGE_PARTITION_SIZE := 67108864
+BOARD_SYSTEMIMAGE_PARTITION_SIZE := 3221225472
+BOARD_VENDORIMAGE_PARTITION_SIZE := 1073741824
 BOARD_CACHEIMAGE_FILE_SYSTEM_TYPE := ext4
+# OTA packaging only gets the size while the cache image is built. The package
+# does not contain that image.
+BOARD_CACHEIMAGE_PARTITION_SIZE := 268435456
+ifeq ($(WITH_GMS),true)
+BOARD_SYSTEMIMAGE_FILE_SYSTEM_TYPE := erofs
+else
 BOARD_SYSTEMIMAGE_FILE_SYSTEM_TYPE := ext4
+endif
 BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_FLASH_BLOCK_SIZE := 262144 # (BOARD_KERNEL_PAGESIZE * 64)
 TARGET_COPY_OUT_VENDOR := vendor
+TARGET_USES_MKE2FS := true
 
 # Platform
 TARGET_BOARD_PLATFORM := sdm660
@@ -84,6 +99,13 @@ BOARD_USES_FULL_RECOVERY_IMAGE := true
 TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/init/fstab.qcom
 TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
 TARGET_USERIMAGES_USE_EXT4 := true
+
+# Root
+# Stock blobs still use the paths from before Treble.
+BOARD_ROOT_EXTRA_SYMLINKS := \
+    /vendor/dsp:/dsp \
+    /vendor/firmware_mnt:/firmware \
+    /mnt/vendor/persist:/persist
 
 # SELinux
 include device/qcom/sepolicy-legacy-um/SEPolicy.mk
