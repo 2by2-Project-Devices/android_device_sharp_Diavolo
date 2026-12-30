@@ -14,9 +14,18 @@ fastbootd can flash although the bootloader is locked.
 
 ## Status
 
-First bring-up of system and vendor. Not supported yet: camera, sensors, GNSS,
-fingerprint, NFC and FeliCa, TV tuner, FM radio, VoLTE and VoWiFi, Widevine,
+Works: display at 120 Hz, touch, audio, Wi-Fi, Bluetooth, sensors, SIM, mobile
+data and SMS.
+
+Not reliable yet: camera. The preview stops at times.
+
+Added but not verified yet: VoLTE, fingerprint, NFC.
+
+Not supported yet: GNSS, FeliCa payment, TV tuner, FM radio, VoWiFi, Widevine,
 thermal-engine, display color calibration.
+
+The SIM lock is stored in the modem. The ROM does not have the app of stock that
+applies an unlock which the carrier granted, so do that on stock first.
 
 ## Installing
 
