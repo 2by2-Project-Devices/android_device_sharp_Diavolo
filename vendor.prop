@@ -146,5 +146,8 @@ vendor.vidc.enc.disable.pq=false
 vendor.vidc.enc.disable_bframes=1
 vendor.video.disable.ubwc=1
 
+# Perf
+ro.vendor.extension_library=libqti-perfd-client.so
+
 # Zygote
 zygote.critical_window.minute=10
