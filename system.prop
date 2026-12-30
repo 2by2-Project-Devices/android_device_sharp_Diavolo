@@ -19,5 +19,10 @@ ro.qualcomm.cabl=0
 persist.demo.hdmirotationlock=false
 persist.hwc.enable_vds=1
 
+# Radio
+DEVICE_PROVISIONED=1
+persist.radio.multisim.config=ssss
+ril.subscription.types=NV,RUIM
+
 # TimeService
 persist.timed.enable=true
