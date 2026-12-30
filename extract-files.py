@@ -62,7 +62,10 @@ blob_fixups: blob_fixups_user_type = {
         .remove_needed('libhidltransport.so')
         .binary_regex_replace(b'/data/misc/camera', b'/data/vendor/qcam')
         # registerBuffer() reads private_handle_t::size from its old offset, 0x34
-        .sig_replace('49 6B 71 61', '89 6C 71 61'),
+        .sig_replace('49 6B 71 61', '89 6C 71 61')
+        # The JPEG blob ID is 32 bits wide in the AIDL interface. Write all of
+        # them instead of the lower half.
+        .sig_replace('4F F0 FF 00 AD F8 A0 01', '4F F0 FF 00 CD F8 A0 01'),
     'vendor/lib/libarcsoft_smart_denoise.so': blob_fixup()
         .patchelf_version('0_9')
         .remove_needed('libandroid.so')
