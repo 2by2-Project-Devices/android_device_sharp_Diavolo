@@ -601,6 +601,11 @@ vendor/lib64/vendor.qti.ims.rcsconfig@1.1.so|91521d031060612dbf53d4a6437eba56780
 vendor/lib64/vendor.qti.ims.rcsconfig@2.0.so|bd0db76d555c51971dcfcce62d981f987af32811
 vendor/lib64/vendor.qti.ims.rcsconfig@2.1.so|f52f0cd5e19455eba97dea61542217d4aa5c1841
 
+# Sensors
+vendor/lib64/hw/sensors.sdm660.so
+vendor/lib64/libml630_diag.so
+vendor/lib64/libshdarea.so
+
 # Time services - from HON660-T-95.00.04-(0061)
 vendor/app/TimeService/TimeService.apk|984121f00ab083bfea126da7242c700f1be2d6ab
 vendor/bin/time_daemon|a313e2419cd77d99ff4a40a88defe77088a4bc8f

@@ -3,6 +3,7 @@
 
 # Devices
 /dev/shtpsif                                              u:object_r:shtps_device:s0
+/dev/shub_io_[a-z]+                                       u:object_r:sensors_device:s0
 
 # Partitions
 /dev/block/platform/soc/c0c4000\.sdhci/by-name/vendor     u:object_r:system_block_device:s0
@@ -10,6 +11,11 @@
 
 # Radio
 /vendor/bin/shrmts_usr                                    u:object_r:shrmts_usr_exec:s0
+
+# Sensors
+/sys/devices/virtual/input/input[0-9]+/als_delay          u:object_r:sysfs_sensors:s0
+/sys/devices/virtual/input/input[0-9]+/als_enable         u:object_r:sysfs_sensors:s0
+/sys/devices/virtual/input/input[0-9]+/ps_enable          u:object_r:sysfs_sensors:s0
 
 # Root symlinks
 /firmware                                                 u:object_r:rootfs:s0

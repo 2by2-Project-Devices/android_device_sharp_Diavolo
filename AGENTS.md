@@ -52,3 +52,13 @@ some of its blobs do not work with the 4.19 kernel.
   belong to reference boards.
 - `persist.camera.HAL3.enabled` has to be 1. The HAL1 part allocates
   `GraphicBuffer` with the size it had in Android 8.0 and would write past it.
+
+## Sensors
+
+- All of the sensors are behind a sensor hub, LAPIS ML630Q790, with its own
+  driver in the kernel. The sensor stack of Qualcomm on the ADSP is not used.
+- `sensors.sdm660.so` talks to `/dev/shub_io_*` and to the input devices
+  `light_sensor` and `proximity_sensor`. It applies the calibration of the
+  factory through `/dev/shub_io_diag` when it starts.
+- The backlight driver already applies a gamma curve to the brightness. Keep
+  `sys.brightness.disable_gamma_conversion` set, or it is applied twice.

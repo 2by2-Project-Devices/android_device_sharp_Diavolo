@@ -396,3 +396,9 @@ firmware_directories /vendor/firmware_mnt/image/
 
 # SHARP timer
 /dev/shtimer             0660   root       system
+
+# SHARP sensor hub
+/dev/shub_io_*           0660   system     system
+/sys/devices/virtual/input/input*   als_delay        0660  system   input
+/sys/devices/virtual/input/input*   als_enable       0660  system   input
+/sys/devices/virtual/input/input*   ps_enable        0660  system   input
