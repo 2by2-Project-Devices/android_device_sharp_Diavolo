@@ -31,6 +31,10 @@ lib_fixups: lib_fixups_user_type = {
 }
 
 blob_fixups: blob_fixups_user_type = {
+    # Current versions of the Osaifu-Keitai service refuse to start the setup
+    # without this key. The value is the same on every newer device.
+    'system/etc/felica/mfs.cfg': blob_fixup()
+        .regex_replace(r'\Z', '02020A04,market://details?id=com.felicanetworks.mfm.main\n'),
     'system_ext/etc/permissions/qcrilhook.xml': blob_fixup()
         .regex_replace('/product/framework/', '/system_ext/framework/'),
     'system_ext/etc/permissions/qti_libpermissions.xml': blob_fixup()

@@ -142,6 +142,11 @@ PRODUCT_PACKAGES += \
 # The bootloader stays locked, allow flashing from fastbootd anyway.
 $(call soong_config_set_bool,fastbootd,bypass_lock_state,true)
 
+# Felica
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/permissions/default-permissions-felica.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/default-permissions/default-permissions-felica.xml \
+    $(LOCAL_PATH)/configs/permissions/privapp-permissions-felica.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/privapp-permissions-felica.xml
+
 # Fingerprint
 PRODUCT_PACKAGES += \
     android.hardware.biometrics.fingerprint@2.1.vendor \

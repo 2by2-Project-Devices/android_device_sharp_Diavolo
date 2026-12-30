@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2by2 Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<exceptions>
+    <!-- From /oem/etc/default-permissions/oem.xml of stock -->
+    <exception package="jp.co.sharp.android.felicalockcontrol">
+        <permission name="android.permission.READ_PHONE_STATE" fixed="false"/>
+    </exception>
+</exceptions>

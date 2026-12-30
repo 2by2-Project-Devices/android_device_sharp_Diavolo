@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2by2 Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<permissions>
+    <!-- From /oem/etc/permissions/privapp-permissions-oem.xml of stock -->
+    <privapp-permissions package="jp.co.sharp.android.felicalockcontrol">
+        <permission name="android.permission.FORCE_STOP_PACKAGES"/>
+        <permission name="android.permission.WRITE_SECURE_SETTINGS"/>
+        <permission name="jp.co.sharp.android.permission.fccenpon"/>
+    </privapp-permissions>
+</permissions>

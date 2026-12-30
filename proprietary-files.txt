@@ -346,6 +346,19 @@ vendor/lib64/libsecureui.so|f83a88c11e35b3e373034faa44dc0ce36608a3fe
 vendor/lib64/libsecureui_svcsock.so|f3f13a8d9426359b921960167978f241367ae6ff
 vendor/lib64/libssd.so|9f00c129db72613ab46acf2627425ab99fbdfb84
 
+# Felica
+odm/etc/permissions/com.felicanetworks.felica.xml
+odm/etc/permissions/com.felicanetworks.felicaextra.xml
+odm/framework/com.felicanetworks.felica.jar
+odm/framework/com.felicanetworks.felicaextra.jar
+odm/priv-app/MobileFeliCaClient/MobileFeliCaClient.apk;PRESIGNED;SKIPAPKCHECKS
+oem/etc/felica/common.cfg:system/etc/felica/common.cfg
+oem/etc/felica/mfm.cfg:system/etc/felica/mfm.cfg
+oem/etc/felica/mfs.cfg:system/etc/felica/mfs.cfg
+oem/app/FeliCaLockApp_KDDI/FeliCaLockApp_KDDI.apk:system/app/FeliCaLockApp_KDDI/FeliCaLockApp_KDDI.apk;PRESIGNED
+oem/app/NfcSettings_KDDI/NfcSettings_KDDI.apk:system/app/NfcSettings_KDDI/NfcSettings_KDDI.apk;PRESIGNED
+oem/priv-app/FeliCaLockControl_KDDI/FeliCaLockControl_KDDI.apk:system/priv-app/FeliCaLockControl_KDDI/FeliCaLockControl_KDDI.apk;PRESIGNED;SKIPAPKCHECKS
+
 # Fingerprint
 vendor/bin/hw/android.hardware.biometrics.fingerprint@2.1-service
 
