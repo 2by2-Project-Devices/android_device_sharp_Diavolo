@@ -455,6 +455,13 @@ vendor/lib/libvqzip.so
 vendor/lib/libwfdcommonutils_proprietary.so
 vendor/lib/libwfdmmservice.so
 
+# NFC - from X3-KC-user 10 3.350MI.0334.a 3.350MI.0334.a release-keys
+vendor/bin/hw/android.hardware.nfc@1.2-service.cxd22xx|b596d641e2d1ca87c6c15d6f55f6255a5cd575c5
+vendor/etc/init/android.hardware.nfc@1.2-service.cxd22xx.rc|2ad1b8e45e6e8554c67c7b4c082b0914f30afd74
+
+# NFC firmware
+odm/vendor/firmware/cxd224x_firmware.bin:vendor/firmware/cxd224x_firmware.bin
+
 # PD mapper
 vendor/bin/pd-mapper
 vendor/lib64/libpdmapper.so

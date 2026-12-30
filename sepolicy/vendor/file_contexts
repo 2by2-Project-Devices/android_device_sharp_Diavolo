@@ -9,6 +9,10 @@
 /dev/block/platform/soc/c0c4000\.sdhci/by-name/vendor     u:object_r:system_block_device:s0
 /dev/block/platform/soc/c0c4000\.sdhci/by-name/shdiag     u:object_r:shdiag_partition_device:s0
 
+# NFC
+/dev/cxd224x-i2c                                          u:object_r:nfc_device:s0
+/vendor/bin/hw/android\.hardware\.nfc@1\.2-service\.cxd22xx u:object_r:hal_nfc_default_exec:s0
+
 # Radio
 /dev/snfc_en                                              u:object_r:snfc_en_device:s0
 /vendor/bin/shrmts_usr                                    u:object_r:shrmts_usr_exec:s0
