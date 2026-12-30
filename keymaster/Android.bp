@@ -1,0 +1,21 @@
+//
+// SPDX-FileCopyrightText: 2by2 Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_binary {
+    name: "android.hardware.keymaster@3.0-service.diavolo",
+    relative_install_path: "hw",
+    init_rc: ["android.hardware.keymaster@3.0-service.diavolo.rc"],
+    srcs: [
+        "KeymasterDevice.cpp",
+        "service.cpp",
+    ],
+    shared_libs: [
+        "android.hardware.keymaster@3.0",
+        "libbase",
+        "libhidlbase",
+        "libutils",
+    ],
+    vendor: true,
+}

@@ -29,6 +29,18 @@ at the values of the stock ROM and have to match each other:
   `extract-files.py` patches the keymaster HAL to read these.
 - `VENDOR_SECURITY_PATCH`
 
+## Keymaster
+
+`keymaster/` replaces the stock service and wraps the stock implementation. The
+TA fails with `UNSUPPORTED_KEY_SIZE` for an EC key that comes with both
+`KEY_SIZE` and `EC_CURVE`, which is what keystore2 sends. The wrapper drops the
+curve when the size implies it. Without this, every EC key and the key
+attestation fail.
+
+`VtsHalKeymasterV3_0TargetTest` talks to the HAL directly. Three of its key
+generation tests fail because the keys report the OS version of the stock ROM.
+Never run its `DeleteAllKeys` and `DestroyAttestationIds` tests.
+
 ## Partitions
 
 - No dynamic partitions. system and vendor are written by the OTA package only.

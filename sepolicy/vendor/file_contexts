@@ -5,6 +5,9 @@
 /dev/shtpsif                                              u:object_r:shtps_device:s0
 /dev/shub_io_[a-z]+                                       u:object_r:sensors_device:s0
 
+# Keymaster
+/vendor/bin/hw/android\.hardware\.keymaster@3\.0-service\.diavolo u:object_r:hal_keymaster_qti_exec:s0
+
 # Partitions
 /dev/block/platform/soc/c0c4000\.sdhci/by-name/vendor     u:object_r:system_block_device:s0
 /dev/block/platform/soc/c0c4000\.sdhci/by-name/shdiag     u:object_r:shdiag_partition_device:s0
