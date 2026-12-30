@@ -1,0 +1,44 @@
+# AGENTS.md - device/sharp/Diavolo
+
+Standalone device tree of the SHARP AQUOS R compact (SHV41, SDM660). Load the
+agent skill series of the `agents` repository before working on it.
+
+## Bootloader
+
+- ABL is locked for good and there is no fastboot. It verifies boot and
+  recovery with Verified Boot 1.0 (`boot_signer`), not with AVB 2.0. A
+  self-signed image boots with a yellow warning. `bootimg/bootimg.mk` signs the
+  images and checks them.
+- The signing certificate has to expire before 2050. ABL cannot read later
+  dates.
+- The device trees are appended to the kernel. ABL picks one by msm-id
+  `<317 0>` and board-id `<31 0>` (SK71, the retail SHV41).
+- The recovery partition is the only way back. Never write to it, or to `misc`,
+  without the consent of the owner of the device. Power + volume down enters
+  recovery and does not depend on `misc` or `boot`.
+
+## Version numbers
+
+ABL passes the OS version and the security patch level of the boot image to the
+keymaster TA. The TA rejects keys from newer versions, so a version that has
+been used once cannot be taken back without losing the keys. All of these stay
+at the values of the stock ROM and have to match each other:
+
+- `--os_version` and `--os_patch_level` in `BoardConfig.mk`
+- `ro.vendor.km.os_version` and `ro.vendor.km.security_patch` in `vendor.prop`.
+  `extract-files.py` patches the keymaster HAL to read these.
+- `VENDOR_SECURITY_PATCH`
+
+## Partitions
+
+- No dynamic partitions. system and vendor are written by the OTA package only.
+- First stage init mounts system and vendor from the fstab in the boot ramdisk.
+  Only `/dev/block/by-name` exists at that point, not `/dev/block/bootdevice`.
+- `metadata` is too small for a filesystem, `/metadata` is a tmpfs.
+- userdata is not encrypted.
+
+## Blobs
+
+Everything comes from the stock ROM unless a comment in
+`proprietary-files.txt` names another source. The stock ROM uses Linux 4.4, so
+some of its blobs do not work with the 4.19 kernel.

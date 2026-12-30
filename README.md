@@ -9,7 +9,27 @@
 | Partitions   | Non-A/B, with a dedicated recovery partition   |
 | Boot image   | Header version 0, device trees appended        |
 
-The tree is only complete enough to build the recovery image so far.
-
 adb is always available in recovery, without authentication.
 fastbootd can flash although the bootloader is locked.
+
+## Status
+
+First bring-up of system and vendor. Not supported yet: camera, sensors, GNSS,
+fingerprint, NFC and FeliCa, TV tuner, FM radio, VoLTE and VoWiFi, Widevine,
+thermal-engine, display color calibration.
+
+## Installing
+
+The bootloader has no fastboot and is never unlocked. The recovery partition is
+the only way back, so nothing here writes to it.
+
+- Hold power + volume down to enter recovery. Do not use `adb reboot recovery`:
+  it stores the request in `misc`, and the device then stays in recovery until
+  that is cleared.
+- Format data when coming from the stock ROM. Its userdata is encrypted with
+  keys that are bound to the stock boot image.
+- Sideload the OTA package. Do not flash single images: the images of one build
+  belong together.
+- Keep the "Update recovery" option of the updater off.
+
+See `AGENTS.md` for the constraints of the bootloader.
