@@ -92,7 +92,6 @@ vendor/lib/soundfx/libasphere.so|eaa35262337a8401aaecf02997e98e24083f064c
 vendor/lib/soundfx/libqcbassboost.so|da237fdb5968517886e2d1ab0473a60b63db7cec
 vendor/lib/soundfx/libqcreverb.so|38c95b13c6e1bd2f1e55604c75101afe2b0ec1b9
 vendor/lib/soundfx/libqcvirt.so|dedb89eab3dbec9d5a7e5f3665eee7de572805e1
-vendor/lib/soundfx/libznrwrapper.so;FIX_SONAME|a1ea22add1cb5aab7ccc64f41eebac9d58c1caef
 vendor/lib/libacdb-fts.so|88f42c350f9a4721c332093a2002511129fefe5c
 vendor/lib/libacdbloader.so|c6f9410c0487bd26a674054fa5e9229aea02a4cf
 vendor/lib/libacdbrtac.so|4c6cff360c0042fca52535db6bf1fdfae78aaca3
@@ -104,7 +103,6 @@ vendor/lib/libdrc.so|aa8e8dd2a27803bf8ac36619036e1dc736be540b
 vendor/lib/libqtigef.so|50acf3e3d1640e573f8d076f9e42075f597e5b30
 vendor/lib/librebuffering.so|eb6046a1a33cb2d2e2f100d8b2e5ffa0adddb74a
 vendor/lib/libsurround_3mic_proc.so|299a5e13ce5903e5235c72a55ebf15d55f5a8f88
-vendor/lib/libznr.so|ae4d19c0d26e6a6ce0005af50f590523043347cb
 
 # Bluetooth - from HON660-T-95.00.04-(0061)
 vendor/bin/hw/android.hardware.bluetooth@1.0-service-qti|b71c7f346797921a8142d02906b33ef4ac4896da

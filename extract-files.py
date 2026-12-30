@@ -129,7 +129,7 @@ blob_fixups: blob_fixups_user_type = {
         .binary_regex_replace(b'/data/misc/camera', b'/data/vendor/qcam'),
     'vendor/lib/libmmcamera_ppeiscore.so': blob_fixup()
         .remove_needed('libgui.so'),
-    ('vendor/lib/libmmcamera_faceproc.so', 'vendor/lib/libznr.so', 'vendor/lib/soundfx/libznrwrapper.so'): blob_fixup()
+    'vendor/lib/libmmcamera_faceproc.so': blob_fixup()
         .add_needed('liblog.so')
         .clear_symbol_version('__aeabi_memcpy')
         .clear_symbol_version('__aeabi_memset')
