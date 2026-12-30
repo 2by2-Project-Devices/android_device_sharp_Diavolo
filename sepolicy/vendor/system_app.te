@@ -1,0 +1,2 @@
+# AquosParts
+allow system_app shtps_device:chr_file rw_file_perms;
