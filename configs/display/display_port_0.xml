@@ -8,4 +8,7 @@
         <brighteningLightDebounceMillis>4000</brighteningLightDebounceMillis>
         <darkeningLightDebounceMillis>8000</darkeningLightDebounceMillis>
     </autoBrightness>
+    <!-- The stock ROM averages the light sensor over one horizon of 10 seconds -->
+    <ambientLightHorizonLong>10000</ambientLightHorizonLong>
+    <ambientLightHorizonShort>10000</ambientLightHorizonShort>
 </displayConfiguration>
