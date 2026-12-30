@@ -10,3 +10,5 @@
 | Boot image   | Header version 0, device trees appended        |
 
 The tree is only complete enough to build the recovery image so far.
+
+adb is always available in recovery, without authentication.

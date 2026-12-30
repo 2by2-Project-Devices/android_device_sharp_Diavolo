@@ -1,0 +1,11 @@
+//
+// SPDX-FileCopyrightText: 2by2 Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_library_static {
+    name: "libinit_Diavolo",
+    srcs: ["init_Diavolo.cpp"],
+    include_dirs: ["system/core/init"],
+    recovery_available: true,
+}
