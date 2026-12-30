@@ -349,6 +349,9 @@ vendor/lib64/libsecureui.so|f83a88c11e35b3e373034faa44dc0ce36608a3fe
 vendor/lib64/libsecureui_svcsock.so|f3f13a8d9426359b921960167978f241367ae6ff
 vendor/lib64/libssd.so|9f00c129db72613ab46acf2627425ab99fbdfb84
 
+# Fingerprint
+vendor/bin/hw/android.hardware.biometrics.fingerprint@2.1-service
+
 # FM - from HON660-T-95.00.04-(0061)
 vendor/lib64/hw/vendor.qti.hardware.fm@1.0-impl.so|5452688754349f98837bcf645c02c2689a55c2e8
 vendor/lib64/vendor.qti.hardware.fm@1.0.so|9fcd16c2b517e0940d36a17e63c16ba98b50bc1a

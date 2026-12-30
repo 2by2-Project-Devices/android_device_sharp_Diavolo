@@ -1,6 +1,9 @@
 # Allow vendor_init to boot the DSPs
 allow vendor_init sysfs_msm_subsys:file w_file_perms;
 
+# Allow vendor_init to set up the fingerprint sensor
+allow vendor_init sysfs_fingerprint:file setattr;
+
 # Allow vendor_init to set up the touchscreen control interface
 allow vendor_init shtps_device:chr_file setattr;
 

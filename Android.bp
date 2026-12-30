@@ -23,3 +23,66 @@ install_symlink {
     installed_location: "firmware/wlan/qca_cld/WCNSS_qcom_cfg.ini",
     symlink_target: "/vendor/etc/wifi/WCNSS_qcom_cfg.ini",
 }
+
+install_symlink {
+    name: "fpctzappfingerprint.b00_symlink",
+    vendor: true,
+    installed_location: "firmware/fpctzappfingerprint.b00",
+    symlink_target: "/vendor/firmware_mnt/image/fpctzapp.b00",
+}
+
+install_symlink {
+    name: "fpctzappfingerprint.b01_symlink",
+    vendor: true,
+    installed_location: "firmware/fpctzappfingerprint.b01",
+    symlink_target: "/vendor/firmware_mnt/image/fpctzapp.b01",
+}
+
+install_symlink {
+    name: "fpctzappfingerprint.b02_symlink",
+    vendor: true,
+    installed_location: "firmware/fpctzappfingerprint.b02",
+    symlink_target: "/vendor/firmware_mnt/image/fpctzapp.b02",
+}
+
+install_symlink {
+    name: "fpctzappfingerprint.b03_symlink",
+    vendor: true,
+    installed_location: "firmware/fpctzappfingerprint.b03",
+    symlink_target: "/vendor/firmware_mnt/image/fpctzapp.b03",
+}
+
+install_symlink {
+    name: "fpctzappfingerprint.b04_symlink",
+    vendor: true,
+    installed_location: "firmware/fpctzappfingerprint.b04",
+    symlink_target: "/vendor/firmware_mnt/image/fpctzapp.b04",
+}
+
+install_symlink {
+    name: "fpctzappfingerprint.b05_symlink",
+    vendor: true,
+    installed_location: "firmware/fpctzappfingerprint.b05",
+    symlink_target: "/vendor/firmware_mnt/image/fpctzapp.b05",
+}
+
+install_symlink {
+    name: "fpctzappfingerprint.b06_symlink",
+    vendor: true,
+    installed_location: "firmware/fpctzappfingerprint.b06",
+    symlink_target: "/vendor/firmware_mnt/image/fpctzapp.b06",
+}
+
+install_symlink {
+    name: "fpctzappfingerprint.b07_symlink",
+    vendor: true,
+    installed_location: "firmware/fpctzappfingerprint.b07",
+    symlink_target: "/vendor/firmware_mnt/image/fpctzapp.b07",
+}
+
+install_symlink {
+    name: "fpctzappfingerprint.mdt_symlink",
+    vendor: true,
+    installed_location: "firmware/fpctzappfingerprint.mdt",
+    symlink_target: "/vendor/firmware_mnt/image/fpctzapp.mdt",
+}
