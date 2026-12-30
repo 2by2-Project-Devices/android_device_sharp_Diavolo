@@ -3,8 +3,11 @@
 # specify 'check', and must come before any filesystems that do specify 'check'
 
 #<src>                                       <mnt_point>            <type>  <mnt_flags and options>                                     <fs_mgr_flags>
-/dev/block/bootdevice/by-name/system         /system                ext4    ro,barrier=1                                                wait,first_stage_mount
-/dev/block/bootdevice/by-name/vendor         /vendor                ext4    ro,barrier=1                                                wait,first_stage_mount
+# First stage init runs before /dev/block/bootdevice exists. The system image is EROFS in
+# builds with GMS and ext4 in the others.
+/dev/block/by-name/system                    /system                erofs   ro                                                          wait,first_stage_mount
+/dev/block/by-name/system                    /system                ext4    ro,barrier=1                                                wait,first_stage_mount
+/dev/block/by-name/vendor                    /vendor                ext4    ro,barrier=1                                                wait,first_stage_mount
 /dev/block/bootdevice/by-name/cache          /cache                 ext4    nosuid,nodev,noatime,barrier=1                              wait,check,formattable
 /dev/block/bootdevice/by-name/userdata       /data                  ext4    nosuid,nodev,noatime,barrier=1,noauto_da_alloc              wait,check,formattable,quota
 /dev/block/bootdevice/by-name/persist        /mnt/vendor/persist    ext4    nosuid,nodev,noatime,barrier=1                              wait

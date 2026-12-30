@@ -23,6 +23,7 @@ $(call soong_config_set_bool,fastbootd,bypass_lock_state,true)
 # Init scripts
 PRODUCT_PACKAGES += \
     fstab.qcom \
+    fstab.qcom.ramdisk \
     init.qcom.recovery.rc
 
 $(call soong_config_set,libinit,vendor_init_lib,//$(LOCAL_PATH):libinit_Diavolo)

@@ -1,7 +1,14 @@
+//
+// SPDX-FileCopyrightText: 2by2 Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// First stage init needs the fstab in the ramdisk too.
 prebuilt_etc {
     name: "fstab.qcom",
     src: "fstab.qcom",
-    soc_specific: true,
+    vendor: true,
+    ramdisk_available: true,
 }
 
 prebuilt_etc {
