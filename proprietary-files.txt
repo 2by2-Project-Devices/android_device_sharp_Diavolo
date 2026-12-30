@@ -257,6 +257,9 @@ vendor/lib/libts_face_beautify_hal.so
 vendor/lib/libvideobokeh.so
 vendor/lib/libvidhance.so
 
+# Camera firmware
+vendor/firmware/cpp_firmware_v1_12_0.fw
+
 # Camera configs
 vendor/etc/camera/arcsoft_smart_denoise.ncf
 vendor/etc/camera/camera_config.xml
