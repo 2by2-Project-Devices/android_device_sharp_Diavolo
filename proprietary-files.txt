@@ -33,14 +33,13 @@ vendor/lib/rfsa/adsp/libscveT2T_skel.so
 vendor/lib64/libfastcvopt.so
 
 # Audio calibration
-vendor/etc/acdbdata/MTP/MTP_Bluetooth_cal.acdb
-vendor/etc/acdbdata/MTP/MTP_General_cal.acdb
-vendor/etc/acdbdata/MTP/MTP_Global_cal.acdb
-vendor/etc/acdbdata/MTP/MTP_Handset_cal.acdb
-vendor/etc/acdbdata/MTP/MTP_Hdmi_cal.acdb
-vendor/etc/acdbdata/MTP/MTP_Headset_cal.acdb
-vendor/etc/acdbdata/MTP/MTP_Speaker_cal.acdb
-vendor/etc/acdbdata/MTP/MTP_workspaceFile.qwsp
+oem/audio/acdbdata/SH/Bluetooth_cal.acdb:vendor/etc/acdbdata/MTP/MTP_Bluetooth_cal.acdb;TRYSRCFIRST
+oem/audio/acdbdata/SH/General_cal.acdb:vendor/etc/acdbdata/MTP/MTP_General_cal.acdb;TRYSRCFIRST
+oem/audio/acdbdata/SH/Global_cal.acdb:vendor/etc/acdbdata/MTP/MTP_Global_cal.acdb;TRYSRCFIRST
+oem/audio/acdbdata/SH/Handset_cal.acdb:vendor/etc/acdbdata/MTP/MTP_Handset_cal.acdb;TRYSRCFIRST
+oem/audio/acdbdata/SH/Hdmi_cal.acdb:vendor/etc/acdbdata/MTP/MTP_Hdmi_cal.acdb;TRYSRCFIRST
+oem/audio/acdbdata/SH/Headset_cal.acdb:vendor/etc/acdbdata/MTP/MTP_Headset_cal.acdb;TRYSRCFIRST
+oem/audio/acdbdata/SH/Speaker_cal.acdb:vendor/etc/acdbdata/MTP/MTP_Speaker_cal.acdb;TRYSRCFIRST
 vendor/etc/acdbdata/MTP/sdm660-tavil-snd-card/MTP_WCD9340_Bluetooth_cal.acdb
 vendor/etc/acdbdata/MTP/sdm660-tavil-snd-card/MTP_WCD9340_Codec_cal.acdb
 vendor/etc/acdbdata/MTP/sdm660-tavil-snd-card/MTP_WCD9340_General_cal.acdb
@@ -83,7 +82,7 @@ vendor/etc/audio_output_policy.conf
 vendor/etc/audio_platform_info.xml:vendor/etc/audio_platform_info_intcodec.xml
 vendor/etc/audio_tuning_mixer.txt
 vendor/etc/listen_platform_info.xml
-vendor/etc/mixer_paths.xml
+oem/audio/mixer_paths.xml:vendor/etc/mixer_paths.xml;TRYSRCFIRST
 vendor/etc/sound_trigger_mixer_paths.xml
 vendor/etc/sound_trigger_platform_info.xml
 

@@ -56,6 +56,13 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/bin/uimd': blob_fixup()
         .binary_regex_replace(b'ril\\.uim\\.init\x00', b'vendor.uim.i\x00')
         .binary_regex_replace(b'ril\\.uim\\.det\x00', b'vendor.uimd\x00'),
+    # The main microphone is behind this switch, and this is the only path that
+    # uses it without turning it on.
+    'vendor/etc/mixer_paths.xml': blob_fixup()
+        .regex_replace(
+            r'( +)(<path name="handset-stereo-dmic-ef">\r?\n)',
+            r'\1\2\1\1<ctl name="ADC1_INP1 Switch" value="1" />\n',
+        ),
     'vendor/lib/hw/camera.sdm660.so': blob_fixup()
         .add_needed('android.frameworks.sensorservice@1.0_types.so')
         .add_needed('libui_shim.so')
