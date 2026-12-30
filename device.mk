@@ -103,6 +103,9 @@ PRODUCT_PACKAGES += \
 
 $(call soong_config_set_bool,libui,legacy_gralloc,true)
 
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.surface_flinger.max_frame_buffer_acquired_buffers=3
+
 # DRM
 PRODUCT_PACKAGES += \
     android.hardware.drm-service.clearkey
