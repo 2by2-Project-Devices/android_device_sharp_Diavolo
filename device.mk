@@ -121,6 +121,9 @@ PRODUCT_PACKAGES += \
 
 $(call soong_config_set_bool,libui,legacy_gralloc,true)
 
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/display/display_port_0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/display_port_0.xml
+
 PRODUCT_VENDOR_PROPERTIES += \
     ro.surface_flinger.max_frame_buffer_acquired_buffers=3
 
