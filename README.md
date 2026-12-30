@@ -12,3 +12,4 @@
 The tree is only complete enough to build the recovery image so far.
 
 adb is always available in recovery, without authentication.
+fastbootd can flash although the bootloader is locked.

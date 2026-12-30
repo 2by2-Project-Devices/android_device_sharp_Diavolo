@@ -16,6 +16,10 @@ PRODUCT_COMPATIBLE_PROPERTY_OVERRIDE := true
 TARGET_SCREEN_HEIGHT := 2032
 TARGET_SCREEN_WIDTH := 1080
 
+# fastbootd
+# The bootloader stays locked, allow flashing from fastbootd anyway.
+$(call soong_config_set_bool,fastbootd,bypass_lock_state,true)
+
 # Init scripts
 PRODUCT_PACKAGES += \
     fstab.qcom \
