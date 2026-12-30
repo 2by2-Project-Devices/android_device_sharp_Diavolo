@@ -81,6 +81,20 @@ function configure_bus_dcvs() {
         echo 250 > $cpubw/bw_hwmon/up_scale
         echo 1600 > $cpubw/bw_hwmon/idle_mbps
     done
+
+    # These start with the powersave governor, which never raises the bandwidth
+    for memlat in /sys/class/devfreq/*cpu?-cpu-ddr-lat
+    do
+        echo "mem_latency" > $memlat/governor
+        echo 10 > $memlat/polling_interval
+        echo 400 > $memlat/mem_latency/ratio_ceil
+    done
+
+    for latfloor in /sys/class/devfreq/*cpu?-cpu-ddr-latfloor
+    do
+        echo "compute" > $latfloor/governor
+        echo 10 > $latfloor/polling_interval
+    done
 }
 
 # Set the default IRQ affinity to the primary cluster. When a
@@ -96,14 +110,21 @@ echo 1 > /sys/devices/system/cpu/cpu4/core_ctl/is_big_cluster
 echo 4 > /sys/devices/system/cpu/cpu4/core_ctl/task_thres
 
 # Setting b.L scheduler parameters
-echo 96 > /proc/sys/kernel/sched_upmigrate
-echo 90 > /proc/sys/kernel/sched_downmigrate
+echo 80 > /proc/sys/kernel/sched_downmigrate
+echo 85 > /proc/sys/kernel/sched_upmigrate
 echo 140 > /proc/sys/kernel/sched_group_upmigrate
 echo 120 > /proc/sys/kernel/sched_group_downmigrate
 
 # cpuset settings
 echo 0-3 > /dev/cpuset/background/cpus
 echo 0-3 > /dev/cpuset/system-background/cpus
+
+# Wake up the tasks of visible apps on an idle core
+echo 1 > /dev/stune/foreground/schedtune.prefer_idle
+echo 1 > /dev/stune/top-app/schedtune.prefer_idle
+
+# Swapping to zram is cheaper than reading pages back from the eMMC
+echo 100 > /proc/sys/vm/swappiness
 
 configure_schedutil
 configure_bus_dcvs
