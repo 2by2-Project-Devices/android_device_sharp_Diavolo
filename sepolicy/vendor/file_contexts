@@ -23,6 +23,9 @@
 /sys/devices/virtual/input/input[0-9]+/als_enable         u:object_r:sysfs_sensors:s0
 /sys/devices/virtual/input/input[0-9]+/ps_enable          u:object_r:sysfs_sensors:s0
 
+# Thermal
+/vendor/bin/hw/android\.hardware\.thermal-service\.pixel   u:object_r:hal_thermal_default_exec:s0
+
 # Root symlinks
 /firmware                                                 u:object_r:rootfs:s0
 /persist                                                  u:object_r:rootfs:s0

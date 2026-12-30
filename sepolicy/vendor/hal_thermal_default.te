@@ -1,0 +1,14 @@
+# Allow hal_thermal_default to throttle through the cooling devices
+allow hal_thermal_default sysfs_thermal:dir r_dir_perms;
+allow hal_thermal_default sysfs_thermal:file rw_file_perms;
+allow hal_thermal_default sysfs_thermal:lnk_file r_file_perms;
+
+# The kernel sends uevents when a thermal zone changes
+allow hal_thermal_default self:netlink_kobject_uevent_socket create_socket_perms_no_ioctl;
+allow hal_thermal_default self:netlink_generic_socket create_socket_perms_no_ioctl;
+
+# Allow hal_thermal_default to send hints to the power HAL
+hal_client_domain(hal_thermal_default, hal_power)
+
+# Allow hal_thermal_default to read its configuration properties
+get_prop(hal_thermal_default, vendor_thermal_prop)

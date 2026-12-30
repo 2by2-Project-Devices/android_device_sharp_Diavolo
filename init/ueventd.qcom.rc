@@ -403,3 +403,6 @@ firmware_directories /vendor/firmware_mnt/image/
 /sys/devices/virtual/input/input*   als_delay        0660  system   input
 /sys/devices/virtual/input/input*   als_enable       0660  system   input
 /sys/devices/virtual/input/input*   ps_enable        0660  system   input
+
+# Thermal HAL
+/sys/devices/virtual/thermal/cooling_device*   cur_state   0664  system   system

@@ -8,3 +8,4 @@ genfscon sysfs /devices/platform/soc/soc:fpc1020/is_power_enabled  u:object_r:sy
 genfscon sysfs /devices/platform/soc/soc:fpc1020/pinctl_set        u:object_r:sysfs_fingerprint:s0
 genfscon sysfs /devices/platform/soc/soc:fpc1020/regulator_enable  u:object_r:sysfs_fingerprint:s0
 genfscon sysfs /devices/platform/soc/soc:fpc1020/wakeup_enable     u:object_r:sysfs_fingerprint:s0
+genfscon sysfs /devices/platform/soc/800f000.qcom,spmi/spmi-0/spmi0-00/800f000.qcom,spmi:qcom,pm660@0:rradc@4500  u:object_r:sysfs_thermal:s0

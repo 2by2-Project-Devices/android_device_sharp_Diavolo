@@ -62,3 +62,17 @@ some of its blobs do not work with the 4.19 kernel.
   factory through `/dev/shub_io_diag` when it starts.
 - The backlight driver already applies a gamma curve to the brightness. Keep
   `sys.brightness.disable_gamma_conversion` set, or it is applied twice.
+
+## Thermal
+
+The 4.19 kernel cannot run the stock thermal-engine. The Pixel thermal HAL
+replaces it with `configs/thermal_info_config.json`.
+
+- The skin temperature is `in_temp_skin_temp_input` of the PMIC (`aux_therm` of
+  stock). No thermal zone has it, so the `bms` entry redirects its path.
+- The charging limits are the values of stock. The CPU limits start later than on
+  stock on purpose: `/oem/etc/thermal-engine.conf` limits the big cores from
+  40 degrees, which is felt in daily use.
+- Only virtual sensors are watched. A watched ADC zone needs write access to its
+  trip points, and falls back to polling every 2 seconds without it.
+- CPU junction temperatures stay with the kernel (`cpu*-step`, `gpu-step`).

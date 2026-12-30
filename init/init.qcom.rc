@@ -173,6 +173,9 @@ on early-boot
     write /sys/kernel/boot_cdsp/boot 1
 
 on boot
+    # Start the thermal HAL. system_server waits for it before the boot completes.
+    setprop vendor.thermal.link_ready 1
+
     # Access permission for Bluetooth
     chown bluetooth bluetooth /sys/module/bluetooth_power/parameters/power
     chown bluetooth net_bt /sys/class/rfkill/rfkill0/type
