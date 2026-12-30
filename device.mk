@@ -80,6 +80,10 @@ PRODUCT_PACKAGES += \
 # The bootloader stays locked, allow flashing from fastbootd anyway.
 $(call soong_config_set_bool,fastbootd,bypass_lock_state,true)
 
+# Health
+PRODUCT_PACKAGES += \
+    android.hardware.health-service.qti
+
 # Init scripts
 PRODUCT_PACKAGES += \
     fstab.qcom \
@@ -97,6 +101,14 @@ $(call soong_config_set,libinit,vendor_init_lib,//$(LOCAL_PATH):libinit_Diavolo)
 
 # ION
 $(call soong_config_set_bool,libion,legacy_impl,true)
+
+# Lights
+PRODUCT_PACKAGES += \
+    android.hardware.light-service.lineage
+
+# Lineage Health
+PRODUCT_PACKAGES += \
+    vendor.lineage.health-service.default
 
 # Media
 PRODUCT_COPY_FILES += \
@@ -165,3 +177,7 @@ PRODUCT_USE_PROFILE_FOR_BOOT_IMAGE := true
 
 # Storage
 $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
+
+# Vibrator
+PRODUCT_PACKAGES += \
+    vendor.qti.hardware.vibrator.service
