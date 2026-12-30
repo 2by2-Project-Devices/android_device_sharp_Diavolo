@@ -279,6 +279,9 @@ service vendor.qrtr-ns /vendor/bin/qrtr-ns -f
     group vendor_qrtr
     capabilities NET_BIND_SERVICE
 
+service vendor.shrmts_usr /vendor/bin/shrmts_usr
+    class core
+
 on property:sys.boot_completed=1
     # Set IO scheduler to BFQ
     write /sys/block/mmcblk0/queue/scheduler bfq

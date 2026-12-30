@@ -1,0 +1,10 @@
+# QMI service that keeps the RF calibration backup of the modem
+type shrmts_usr, domain;
+type shrmts_usr_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(shrmts_usr)
+
+allow shrmts_usr block_device:dir search;
+allow shrmts_usr shdiag_partition_device:blk_file rw_file_perms;
+
+allow shrmts_usr self:{ socket qipcrtr_socket } create_socket_perms;
+allowxperm shrmts_usr self:{ socket qipcrtr_socket } ioctl msm_sock_ipc_ioctls;

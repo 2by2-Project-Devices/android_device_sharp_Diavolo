@@ -1,1 +1,2 @@
+type shdiag_partition_device, dev_type;
 type shtps_device, dev_type;
