@@ -10,6 +10,8 @@ vendor.bluetooth.soc=cherokee
 ro.charger.enable_suspend=true
 
 # Dexopt
+dalvik.vm.dex2oat-cpu-set=0,1,2,3
+dalvik.vm.dex2oat-threads=4
 dalvik.vm.dex2oat64.enabled=true
 
 # Display
