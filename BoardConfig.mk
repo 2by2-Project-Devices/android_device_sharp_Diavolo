@@ -121,6 +121,13 @@ BOARD_MKBOOTIMG_ARGS := \
     --kernel_offset $(BOARD_KERNEL_OFFSET) \
     --ramdisk_offset $(BOARD_RAMDISK_OFFSET) \
     --tags_offset $(BOARD_KERNEL_TAGS_OFFSET)
+# The bootloader hands these versions over to the keymaster TA, which refuses
+# keys that were made with newer ones. Stay at the values of the stock boot
+# image so that nothing on the device ever moves past them. The same values are
+# in vendor.prop for the keymaster HAL.
+BOARD_MKBOOTIMG_ARGS += \
+    --os_version 8.0.0 \
+    --os_patch_level 2017-11
 TARGET_KERNEL_ARCH := arm64
 TARGET_KERNEL_CLANG_VERSION := r563880c
 TARGET_KERNEL_SOURCE := kernel/sharp/sdm660
@@ -183,6 +190,9 @@ BOARD_ROOT_EXTRA_SYMLINKS := \
     /vendor/dsp:/dsp \
     /vendor/firmware_mnt:/firmware \
     /mnt/vendor/persist:/persist
+
+# Security patch level
+VENDOR_SECURITY_PATCH := 2017-11-06
 
 # SELinux
 include device/lineage/sepolicy/libion/sepolicy.mk

@@ -142,6 +142,11 @@ vendor.gralloc.enable_fb_ubwc=1
 # Incremental FS
 ro.incremental.enable=true
 
+# Keymaster
+# Have to be the same as in the header of the boot image, see BoardConfig.mk.
+ro.vendor.km.os_version=8.0.0
+ro.vendor.km.security_patch=2017-11-06
+
 # Media
 vendor.vidc.debug.perf.mode=2
 vendor.vidc.dec.enable.downscalar=1
