@@ -60,7 +60,9 @@ blob_fixups: blob_fixups_user_type = {
         .add_needed('android.frameworks.sensorservice@1.0_types.so')
         .add_needed('libui_shim.so')
         .remove_needed('libhidltransport.so')
-        .binary_regex_replace(b'/data/misc/camera', b'/data/vendor/qcam'),
+        .binary_regex_replace(b'/data/misc/camera', b'/data/vendor/qcam')
+        # registerBuffer() reads private_handle_t::size from its old offset, 0x34
+        .sig_replace('49 6B 71 61', '89 6C 71 61'),
     'vendor/lib/libarcsoft_smart_denoise.so': blob_fixup()
         .patchelf_version('0_9')
         .remove_needed('libandroid.so')
