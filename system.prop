@@ -7,5 +7,12 @@ ro.charger.enable_suspend=true
 # Dexopt
 dalvik.vm.dex2oat64.enabled=true
 
+# Display
+ro.qualcomm.cabl=0
+
+# Graphics
+persist.demo.hdmirotationlock=false
+persist.hwc.enable_vds=1
+
 # TimeService
 persist.timed.enable=true

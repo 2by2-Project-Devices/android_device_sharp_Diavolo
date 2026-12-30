@@ -24,6 +24,18 @@ PRODUCT_COPY_FILES += \
 # DebugFS
 PRODUCT_SET_DEBUGFS_RESTRICTIONS := true
 
+# Display
+PRODUCT_PACKAGES += \
+    android.hardware.graphics.allocator@2.0-impl:64 \
+    android.hardware.graphics.allocator@2.0-service \
+    android.hardware.graphics.composer@2.1-service \
+    android.hardware.graphics.mapper@2.0-impl \
+    gralloc.sdm660 \
+    hwcomposer.qcom \
+    vendor.qti.hardware.memtrack-service
+
+$(call soong_config_set_bool,libui,legacy_gralloc,true)
+
 # fastbootd
 # The bootloader stays locked, allow flashing from fastbootd anyway.
 $(call soong_config_set_bool,fastbootd,bypass_lock_state,true)
