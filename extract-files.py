@@ -46,12 +46,24 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libqdMetaData.so', 'libqdMetaData.system.so'),
     ('vendor/etc/data/dsi_config.xml', 'vendor/etc/data/netmgr_config.xml'): blob_fixup()
         .fix_xml(),
+    # The trusted application is in the modem partition, which only the system
+    # group can read.
+    'vendor/etc/init/android.hardware.drm@1.0-service.widevine.rc': blob_fixup()
+        .regex_replace('group mediadrm drmrpc', 'group mediadrm drmrpc system'),
     # This looks for the sensor in every directory of /sys/devices/soc, which is
     # /sys/devices/platform/soc on this kernel. The new name has the same length
     # and init makes it a link.
     'vendor/bin/hw/android.hardware.biometrics.fingerprint@2.1-service': blob_fixup()
         .remove_needed('libhidltransport.so')
         .binary_regex_replace(b'/sys/devices/soc', b'/dev/devices/soc'),
+    'vendor/bin/hw/android.hardware.drm@1.0-service.widevine': blob_fixup()
+        .add_needed('libbase_shim.so')
+        .add_needed('libhidlbase.so')
+        # Has to come before libhidlbase.so, and patchelf adds to the front.
+        .add_needed('libwvhidl_shim.so')
+        .remove_needed('android.hidl.base@1.0.so')
+        .remove_needed('libhidltransport.so')
+        .remove_needed('libhwbinder.so'),
     # qseecomd is newer than the keymaster HAL and announces its listeners with
     # another property. This name fits into both.
     'vendor/bin/qseecomd': blob_fixup()
@@ -138,6 +150,16 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/lib/libmmcamera_bokeh.so': blob_fixup()
         .remove_needed('libgui.so')
         .binary_regex_replace(b'/data/misc/camera', b'/data/vendor/qcam'),
+    'vendor/lib/libprotobuf-cpp-lite-v26.so': blob_fixup()
+        .fix_soname(),
+    # Vendor cannot use /data/mediadrm. The library appends the UID to this, so
+    # the parent has to be a directory of its own. The new name has the same
+    # length.
+    'vendor/lib/libwvhidl.so': blob_fixup()
+        .binary_regex_replace(b'/data/mediadrm/IDM\x00', b'/data/vendor/wv/ID\x00')
+        .remove_needed('android.hidl.base@1.0.so')
+        .remove_needed('libhwbinder.so')
+        .replace_needed('libprotobuf-cpp-lite.so', 'libprotobuf-cpp-lite-v26.so'),
     'vendor/lib/libmmcamera_ppeiscore.so': blob_fixup()
         .remove_needed('libgui.so'),
     'vendor/lib/libmmcamera_faceproc.so': blob_fixup()

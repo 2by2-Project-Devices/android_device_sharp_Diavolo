@@ -19,10 +19,11 @@ data and SMS.
 
 Not reliable yet: camera. The preview stops at times.
 
-Added but not verified yet: VoLTE, fingerprint, NFC.
+Added but not verified yet: VoLTE, NFC. Widevine reports L1, playback is not
+tested.
 
-Not supported yet: GNSS, FeliCa payment, TV tuner, FM radio, VoWiFi, Widevine,
-display color calibration.
+Not supported yet: GNSS, FeliCa payment, TV tuner, FM radio, VoWiFi, display
+color calibration.
 
 The SIM lock is stored in the modem. The ROM does not have the app of stock that
 applies an unlock which the carrier granted, so do that on stock first.

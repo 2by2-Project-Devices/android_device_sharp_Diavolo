@@ -346,6 +346,14 @@ vendor/lib64/libsecureui.so|f83a88c11e35b3e373034faa44dc0ce36608a3fe
 vendor/lib64/libsecureui_svcsock.so|f3f13a8d9426359b921960167978f241367ae6ff
 vendor/lib64/libssd.so|9f00c129db72613ab46acf2627425ab99fbdfb84
 
+# DRM (Widevine)
+system/lib/libprotobuf-cpp-lite.so:vendor/lib/libprotobuf-cpp-lite-v26.so
+vendor/bin/hw/android.hardware.drm@1.0-service.widevine
+vendor/etc/init/android.hardware.drm@1.0-service.widevine.rc
+vendor/lib/libcppf.so
+vendor/lib/liboemcrypto.so
+vendor/lib/libwvhidl.so
+
 # Felica
 odm/etc/permissions/com.felicanetworks.felica.xml
 odm/etc/permissions/com.felicanetworks.felicaextra.xml

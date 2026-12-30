@@ -5,6 +5,10 @@
 /dev/shtpsif                                              u:object_r:shtps_device:s0
 /dev/shub_io_[a-z]+                                       u:object_r:sensors_device:s0
 
+# DRM
+/data/vendor/wv(/.*)?                                     u:object_r:mediadrm_vendor_data_file:s0
+/vendor/bin/hw/android\.hardware\.drm@1\.0-service\.widevine u:object_r:hal_drm_widevine_exec:s0
+
 # Fingerprint
 /data/vendor/fingerprint(/.*)?                            u:object_r:fingerprint_vendor_data_file:s0
 

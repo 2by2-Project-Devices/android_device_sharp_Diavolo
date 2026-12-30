@@ -41,6 +41,13 @@ attestation fail.
 generation tests fail because the keys report the OS version of the stock ROM.
 Never run its `DeleteAllKeys` and `DestroyAttestationIds` tests.
 
+## Widevine
+
+- The HAL is the 32-bit one of the stock ROM. `libwvhidl_shim` repairs the empty
+  vectors in its replies. Without it, clients get `UNKNOWN_ERROR` in place of
+  `ERROR_DRM_NOT_PROVISIONED`, and no app starts the provisioning.
+- The keybox is in the persist partition.
+
 ## Partitions
 
 - No dynamic partitions. system and vendor are written by the OTA package only.

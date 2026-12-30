@@ -9,3 +9,11 @@ cc_library_shared {
     shared_libs: ["android.frameworks.sensorservice@1.0"],
     vendor: true,
 }
+
+cc_library_shared {
+    name: "libwvhidl_shim",
+    srcs: ["widevine_parcel.cpp"],
+    shared_libs: ["libhidlbase"],
+    compile_multilib: "32",
+    vendor: true,
+}
