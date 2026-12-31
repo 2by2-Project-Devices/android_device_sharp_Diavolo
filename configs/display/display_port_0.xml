@@ -8,6 +8,13 @@
         <brighteningLightDebounceMillis>1000</brighteningLightDebounceMillis>
         <darkeningLightDebounceMillis>5000</darkeningLightDebounceMillis>
     </autoBrightness>
+    <!-- The rates apply to the HLG space, where a change between a desk and a window is only 0.15 -->
+    <screenBrightnessRampFastDecrease>0.78</screenBrightnessRampFastDecrease>
+    <screenBrightnessRampFastIncrease>0.78</screenBrightnessRampFastIncrease>
+    <screenBrightnessRampSlowDecrease>0.05</screenBrightnessRampSlowDecrease>
+    <screenBrightnessRampSlowIncrease>0.06</screenBrightnessRampSlowIncrease>
+    <screenBrightnessRampIncreaseMaxMillis>4000</screenBrightnessRampIncreaseMaxMillis>
+    <screenBrightnessRampDecreaseMaxMillis>8000</screenBrightnessRampDecreaseMaxMillis>
     <!-- The stock ROM averages the light sensor over one horizon of 5 seconds -->
     <ambientLightHorizonLong>5000</ambientLightHorizonLong>
     <ambientLightHorizonShort>5000</ambientLightHorizonShort>
