@@ -54,6 +54,10 @@ For continuous input, the power HAL releases the interaction boost on
 display idle or timeout. Test this by typing, navigating home and
 expanding Quick Settings in succession.
 
+Cached apps stay in zram until swap runs low or the page cache
+thrashes. Check changes to the memory settings by switching between a
+dozen apps twice, and compare how many of them start cold.
+
 ## Notification LED
 
 Settings > Notifications > LED lamp controls incoming calls and

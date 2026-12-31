@@ -114,6 +114,12 @@ The governors of `*-cpu-ddr-lat` have to read `mem_latency` after boot. They
 fall back to `powersave` without an error in the script when SELinux denies
 the perf counters, and the memory clock then ignores latency-bound tasks.
 
+## Memory
+
+Keep `ro.lmk.lowmem_min_oom_score` above 1000. By default, lmkd of Android 17
+kills a cached app whenever free memory is below the high watermark. With 3 GB
+that is the normal state, so nearly every app switch becomes a cold start.
+
 ## Notification LED
 
 The PM660L RGB lamp uses the red, green and blue brightness nodes and
