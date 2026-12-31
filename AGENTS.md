@@ -115,3 +115,8 @@ with diavololed for the lamp. The HAL still owns lcd-backlight.
 
 DiavoloLed publishes diavolo.led.* properties. Use Android vibrator state
 callbacks here because the kernel has no timed_output/vibrator/enable.
+
+Keep DiavoloLed's privileged permission allowlist in system_ext alongside
+the APK. Missing ACCESS_VIBRATOR_STATE stops system_server at systemReady,
+even with a platform signature. Check the packaged manifest against the
+allowlist after permission changes, including permissions from libraries.

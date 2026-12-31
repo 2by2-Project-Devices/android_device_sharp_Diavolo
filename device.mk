@@ -200,6 +200,9 @@ PRODUCT_PACKAGES += \
     android.hardware.keymaster@3.0-service.diavolo
 
 # Lights
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/led/privapp-permissions-diavololed.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-diavololed.xml
+
 PRODUCT_PACKAGES += \
     android.hardware.light-service.lineage \
     DiavoloLed \
