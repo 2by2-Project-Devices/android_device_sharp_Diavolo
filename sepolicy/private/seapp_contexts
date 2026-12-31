@@ -1,2 +1,5 @@
 # FeliCa
 user=_app isPrivApp=true name=jp.co.sharp.android.felicalockcontrol domain=felica_lock_app type=privapp_data_file levelFrom=all
+
+# Notification LED
+user=system seinfo=platform name=jp.project2by2.diavololed domain=diavolo_led_app type=system_app_data_file

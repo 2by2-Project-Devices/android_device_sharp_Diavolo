@@ -1,2 +1,5 @@
 # Allow init to mount /vendor/dsp with adsprpcd_file context
 allow init adsprpcd_file:filesystem { mount relabelfrom relabelto };
+
+# init.rc gives the system user ownership of the RGB brightness nodes.
+allow init sysfs_diavolo_led:file setattr;

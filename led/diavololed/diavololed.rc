@@ -1,0 +1,5 @@
+service vendor.diavololed /vendor/bin/diavololed
+    class main
+    user system
+    group system wakelock
+    capabilities BLOCK_SUSPEND

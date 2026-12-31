@@ -1,2 +1,3 @@
 type sysfs_fingerprint, sysfs_type, fs_type;
 type sysfs_msm_subsys, sysfs_type, fs_type;
+type sysfs_diavolo_led, sysfs_type, fs_type;

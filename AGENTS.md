@@ -105,3 +105,13 @@ SurfaceFlinger has been idle, even without touch input.
 INTERACTION uses Duration 0 because the DispIdle thread ends the hint
 on idle or timeout. Repeated input extends the HAL wait without issuing
 another DoHint, so a separate JSON timer can expire during a gesture.
+
+## Notification LED
+
+The PM660L RGB lamp uses the red, green and blue brightness nodes and
+red/breath. Keep those four files labeled sysfs_diavolo_led. The Lineage
+lights HAL probes brightness for read access and would otherwise compete
+with diavololed for the lamp. The HAL still owns lcd-backlight.
+
+DiavoloLed publishes diavolo.led.* properties. Use Android vibrator state
+callbacks here because the kernel has no timed_output/vibrator/enable.

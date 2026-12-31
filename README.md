@@ -53,3 +53,13 @@ screen-off interval and after a pause with the screen on.
 For continuous input, the power HAL releases the interaction boost on
 display idle or timeout. Test this by typing, navigating home and
 expanding Quick Settings in succession.
+
+## Notification LED
+
+Settings > Notifications > LED lamp controls incoming calls and
+notifications. Tap a color to preview it and confirm to save it.
+Notification access is enabled by default and can be revoked.
+
+The battery indicator works independently. While plugged in it shows red
+below 50%, yellow from 50% to 79%, and green from 80%. When unplugged
+at 20% or less it pulses red.

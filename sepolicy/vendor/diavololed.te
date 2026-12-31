@@ -1,0 +1,13 @@
+type diavololed, domain;
+type diavololed_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(diavololed)
+get_prop(diavololed, diavolo_led_prop)
+wakelock_use(diavololed)
+
+allow diavololed sysfs_leds:dir search;
+allow diavololed sysfs_graphics:dir search;
+allow diavololed sysfs_diavolo_led:file w_file_perms;
+
+# The Lineage lights HAL probes brightness for each LED. Leave RGB to diavololed.
+dontaudit hal_light_default sysfs_diavolo_led:file { open read };

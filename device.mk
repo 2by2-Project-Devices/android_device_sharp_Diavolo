@@ -201,7 +201,9 @@ PRODUCT_PACKAGES += \
 
 # Lights
 PRODUCT_PACKAGES += \
-    android.hardware.light-service.lineage
+    android.hardware.light-service.lineage \
+    DiavoloLed \
+    diavololed
 
 # Lineage Health
 PRODUCT_PACKAGES += \
