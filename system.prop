@@ -13,6 +13,10 @@ ro.charger.enable_suspend=true
 dalvik.vm.dex2oat-cpu-set=0,1,2,3
 dalvik.vm.dex2oat-threads=4
 dalvik.vm.dex2oat64.enabled=true
+pm.dexopt.boot-after-ota=speed-profile
+pm.dexopt.boot-after-ota.concurrency=2
+pm.dexopt.first-boot=speed-profile
+pm.dexopt.first-boot.concurrency=2
 
 # Display
 ro.qualcomm.cabl=0
