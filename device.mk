@@ -260,6 +260,10 @@ PRODUCT_MINIMIZE_JAVA_DEBUG_INFO := true
 USE_DEX2OAT_DEBUG := false
 WITH_DEXPREOPT_DEBUG_INFO := false
 
+# Settings has no embedded profile, so the device cannot compile it on the first boot
+PRODUCT_DEXPREOPT_SPEED_APPS += \
+    Settings
+
 # Screen density
 PRODUCT_AAPT_CONFIG := normal
 PRODUCT_AAPT_PREF_CONFIG := xxhdpi
