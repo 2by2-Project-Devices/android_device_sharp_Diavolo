@@ -95,3 +95,9 @@ replaces it with `configs/thermal_info_config.json`.
 - Only virtual sensors are watched. A watched ADC zone needs write access to its
   trip points, and falls back to polling every 2 seconds without it.
 - CPU junction temperatures stay with the kernel (`cpu*-step`, `gpu-step`).
+
+## Power
+
+Keep the INTERACTIVE boost finite. The mode stays enabled while the
+screen is on. DISPLAY_UPDATE_IMMINENT covers the first frames after
+SurfaceFlinger has been idle, even without touch input.

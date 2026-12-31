@@ -43,3 +43,9 @@ the only way back, so nothing here writes to it.
 - Keep the "Update recovery" option of the updater off.
 
 See `AGENTS.md` for the constraints of the bootloader.
+
+## Performance
+
+The power HAL briefly raises CPU, GPU and memory bandwidth floors on
+wake and when rendering resumes. Check frame times at 120 Hz after a
+screen-off interval and after a pause with the screen on.
