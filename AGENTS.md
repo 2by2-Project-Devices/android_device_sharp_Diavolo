@@ -71,6 +71,9 @@ some of its blobs do not work with the 4.19 kernel.
   belong to reference boards.
 - `persist.camera.HAL3.enabled` has to be 1. The HAL1 part allocates
   `GraphicBuffer` with the size it had in Android 8.0 and would write past it.
+- `libsensor1` is a stub in `libshims`. The stock one waits 5 seconds for the
+  sensor service of the ADSP, which does not exist here, and the camera cannot
+  close before that. Do not add the blob back.
 
 ## Sensors
 

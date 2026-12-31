@@ -245,7 +245,6 @@ vendor/lib/libqomx_jpegenc_pipe.so
 vendor/lib/libremosaic_daemon.so
 vendor/lib/librunADILZ_YUV.so
 vendor/lib/libseemore.so
-vendor/lib/libsensor1.so
 vendor/lib/libshcommon_camera.so
 vendor/lib/libshmmcamera.so
 vendor/lib/libshmmcamera_debug.so

@@ -11,6 +11,13 @@ cc_library_shared {
 }
 
 cc_library_shared {
+    name: "libsensor1",
+    srcs: ["sensor1.cpp"],
+    compile_multilib: "32",
+    vendor: true,
+}
+
+cc_library_shared {
     name: "libwvhidl_shim",
     srcs: ["widevine_parcel.cpp"],
     shared_libs: ["libhidlbase"],
