@@ -106,6 +106,10 @@ INTERACTION uses Duration 0 because the DispIdle thread ends the hint
 on idle or timeout. Repeated input extends the HAL wait without issuing
 another DoHint, so a separate JSON timer can expire during a gesture.
 
+The last value of a `*MinFreq` node in `configs/powerhint.json` is its idle
+value. The HAL writes it at the end of every hint, over the value from
+`init.qcom.post_boot.sh`. Keep the two equal.
+
 The governors of `*-cpu-ddr-lat` have to read `mem_latency` after boot. They
 fall back to `powersave` without an error in the script when SELinux denies
 the perf counters, and the memory clock then ignores latency-bound tasks.
