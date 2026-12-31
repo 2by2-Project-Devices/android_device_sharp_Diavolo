@@ -2,3 +2,9 @@
 # creates its per-CPU perf counters in the context of the process that writes
 # to sysfs.
 allow qti_init_shell self:perf_event cpu;
+
+# Allow init.diavolo.memory.sh to find the cgroups of SystemUI and the launcher.
+# It looks at the command line of every app on the way.
+allow qti_init_shell cgroup_v2:dir r_dir_perms;
+r_dir_file(qti_init_shell, platform_app)
+dontaudit qti_init_shell { appdomain -platform_app }:dir search;

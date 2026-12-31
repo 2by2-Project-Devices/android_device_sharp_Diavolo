@@ -98,6 +98,11 @@ replaces it with `configs/thermal_info_config.json`.
 - Only virtual sensors are watched. A watched ADC zone needs write access to its
   trip points, and falls back to polling every 2 seconds without it.
 - CPU junction temperatures stay with the kernel (`cpu*-step`, `gpu-step`).
+- The kernel isolates all four big cores while the battery voltage is low
+  (`vbat_adc`). Keep the 3.4 V of stock instead of the 3.5 V of sdm660-thermal.dtsi:
+  an aged battery drops below 3.5 V in daily use at half charge. This never shows
+  with the charger connected. Write 1 to `battery/input_suspend` to test over USB,
+  and compare `stats/time_in_state_ms` of the `cpu-isolate*` cooling devices.
 
 ## Power
 
@@ -126,6 +131,11 @@ that is the normal state, so nearly every app switch becomes a cold start.
 Keep the `config_pinner*PinBytes` overlays at 0. The defaults of Android 17 lock
 the launcher and WebView, 73 MB, out of a page cache of about 430 MB. An overlay
 that only drops the older pinner lists still gets those defaults.
+
+`init/init.diavolo.memory.sh` sets `memory.low` for SystemUI, system_server and
+the launcher. Without it their pages are evicted during sleep, and SystemUI waits
+about a second for the eMMC after an unlock. A child gets nothing beyond the value
+of its parent, so raise `apps` and `system` together with their children.
 
 ## Notification LED
 

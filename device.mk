@@ -172,6 +172,7 @@ PRODUCT_PACKAGES += \
     fstab.qcom \
     fstab.qcom.ramdisk \
     fstab.zram \
+    init.diavolo.memory.sh \
     init.qcom.post_boot.sh \
     init.qcom.rc \
     init.qcom.recovery.rc \

@@ -39,6 +39,12 @@ prebuilt_etc {
 }
 
 sh_binary {
+    name: "init.diavolo.memory.sh",
+    src: "init.diavolo.memory.sh",
+    vendor: true,
+}
+
+sh_binary {
     name: "init.qcom.post_boot.sh",
     src: "init.qcom.post_boot.sh",
     vendor: true,
