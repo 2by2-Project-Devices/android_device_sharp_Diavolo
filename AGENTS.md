@@ -106,6 +106,10 @@ INTERACTION uses Duration 0 because the DispIdle thread ends the hint
 on idle or timeout. Repeated input extends the HAL wait without issuing
 another DoHint, so a separate JSON timer can expire during a gesture.
 
+The governors of `*-cpu-ddr-lat` have to read `mem_latency` after boot. They
+fall back to `powersave` without an error in the script when SELinux denies
+the perf counters, and the memory clock then ignores latency-bound tasks.
+
 ## Notification LED
 
 The PM660L RGB lamp uses the red, green and blue brightness nodes and

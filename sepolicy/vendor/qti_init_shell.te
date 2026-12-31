@@ -1,0 +1,4 @@
+# Allow init.qcom.post_boot.sh to start the mem_latency governor. The governor
+# creates its per-CPU perf counters in the context of the process that writes
+# to sysfs.
+allow qti_init_shell self:perf_event cpu;
