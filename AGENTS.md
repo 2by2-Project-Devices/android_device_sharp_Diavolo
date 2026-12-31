@@ -101,3 +101,7 @@ replaces it with `configs/thermal_info_config.json`.
 Keep the INTERACTIVE boost finite. The mode stays enabled while the
 screen is on. DISPLAY_UPDATE_IMMINENT covers the first frames after
 SurfaceFlinger has been idle, even without touch input.
+
+INTERACTION uses Duration 0 because the DispIdle thread ends the hint
+on idle or timeout. Repeated input extends the HAL wait without issuing
+another DoHint, so a separate JSON timer can expire during a gesture.
