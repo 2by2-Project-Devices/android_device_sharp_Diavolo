@@ -123,6 +123,10 @@ Keep `ro.lmk.lowmem_min_oom_score` above 1000. By default, lmkd of Android 17
 kills a cached app whenever free memory is below the high watermark. With 3 GB
 that is the normal state, so nearly every app switch becomes a cold start.
 
+Keep the `config_pinner*PinBytes` overlays at 0. The defaults of Android 17 lock
+the launcher and WebView, 73 MB, out of a page cache of about 430 MB. An overlay
+that only drops the older pinner lists still gets those defaults.
+
 ## Notification LED
 
 The PM660L RGB lamp uses the red, green and blue brightness nodes and
