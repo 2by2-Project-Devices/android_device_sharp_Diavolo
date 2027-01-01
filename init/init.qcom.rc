@@ -298,13 +298,6 @@ on property:init.svc.vendor.per_mgr=running
 on property:sys.shutdown.requested=*
     stop vendor.per_proxy
 
-service diavolo-memory /vendor/bin/init.diavolo.memory.sh
-    class late_start
-    user root
-    group root system readproc
-    disabled
-    oneshot
-
 service qcom-post-boot /vendor/bin/init.qcom.post_boot.sh
     class late_start
     user root
@@ -353,7 +346,3 @@ on property:sys.boot_completed=1
 
     # Enable PowerHAL hint processing
     setprop vendor.powerhal.init 1
-
-# The launcher starts only after the first unlock
-on property:sys.boot_completed=1 && property:sys.user.0.ce_available=true
-    start diavolo-memory

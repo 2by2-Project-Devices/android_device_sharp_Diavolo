@@ -60,6 +60,11 @@ for wake and unlock at the cost of some extra cold starts. Check frame
 times through the unlock animation and compare cold starts when
 switching between a dozen apps twice.
 
+After the first unlock, check memory.low under /sys/fs/cgroup/apps/uid_*
+for SystemUI (224 MiB) and Launcher3 (96 MiB). Resolve their UIDs with
+cmd package list packages -U --user 0. Check the values before applying
+manual overrides.
+
 ## Notification LED
 
 Settings > Notifications > LED lamp controls incoming calls and

@@ -1,0 +1,9 @@
+type diavolo_memory, domain, coredomain;
+type diavolo_memory_exec, exec_type, system_file_type, file_type;
+
+init_daemon_domain(diavolo_memory)
+
+allow diavolo_memory { shell_exec toolbox_exec }:file rx_file_perms;
+allow diavolo_memory system_data_file:dir search;
+allow diavolo_memory packages_list_file:file r_file_perms;
+allow diavolo_memory cgroup_v2:dir getattr;

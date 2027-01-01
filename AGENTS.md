@@ -137,6 +137,11 @@ the launcher. Without it their pages are evicted during sleep, and SystemUI wait
 about a second for the eMMC after an unlock. A child gets nothing beyond the value
 of its parent, so raise `apps` and `system` together with their children.
 
+Use the system_ext service and /data/system/packages.list for owner app IDs.
+The vendor shell cannot enumerate platform app cmdlines across MLS categories.
+A successful root shell test misses this denial. After a cold boot and first
+unlock, verify both app limits before running any manual helper.
+
 UID 1000 also includes SurfaceFlinger and other processes. On this kernel
 reclaim can scan the whole group once its usage exceeds its effective
 `memory.low`. Check `memory.current` and the change in `pgscan` in

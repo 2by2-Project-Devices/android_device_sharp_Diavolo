@@ -1,0 +1,15 @@
+#
+# SPDX-FileCopyrightText: 2by2 Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+service diavolo-memory /system_ext/bin/init.diavolo.memory.sh
+    class late_start
+    user system
+    group system
+    disabled
+    oneshot
+
+# The launcher starts only after the first unlock.
+on property:sys.boot_completed=1 && property:sys.user.0.ce_available=true
+    start diavolo-memory

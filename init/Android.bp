@@ -41,7 +41,8 @@ prebuilt_etc {
 sh_binary {
     name: "init.diavolo.memory.sh",
     src: "init.diavolo.memory.sh",
-    vendor: true,
+    init_rc: ["init.diavolo.memory.rc"],
+    system_ext_specific: true,
 }
 
 sh_binary {
