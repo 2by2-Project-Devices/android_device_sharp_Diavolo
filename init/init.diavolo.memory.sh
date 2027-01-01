@@ -12,9 +12,9 @@
 CG=/sys/fs/cgroup
 
 # A limit only counts up to what the parent has, so the parents come first
-echo 260M > $CG/apps/memory.low
-echo 240M > $CG/system/memory.low
-echo 240M > $CG/system/uid_1000/memory.low
+echo 320M > $CG/apps/memory.low
+echo 320M > $CG/system/memory.low
+echo 320M > $CG/system/uid_1000/memory.low
 
 # protect <process name> <memory.low>
 # App UIDs differ between installations. The directory of the UID outlives the
@@ -37,5 +37,5 @@ protect_wait() {
     done
 }
 
-protect_wait com.android.systemui 200M
-protect_wait com.android.launcher3 60M
+protect_wait com.android.systemui 224M
+protect_wait com.android.launcher3 96M

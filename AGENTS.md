@@ -137,6 +137,17 @@ the launcher. Without it their pages are evicted during sleep, and SystemUI wait
 about a second for the eMMC after an unlock. A child gets nothing beyond the value
 of its parent, so raise `apps` and `system` together with their children.
 
+UID 1000 also includes SurfaceFlinger and other processes. On this kernel
+reclaim can scan the whole group once its usage exceeds its effective
+`memory.low`. Check `memory.current` and the change in `pgscan` in
+`memory.stat` during an unlock, including the launcher animation.
+
+With GMS, watch for repeated reads from EROFS in `z_erofs_runqueue`.
+Keep room in zram for the processes that wake together. lmkd caps
+free swap at the sum of free RAM and inactive file pages multiplied by
+the compression ratio. Recheck that ratio against `/sys/block/zram0/mm_stat`
+when changing the compression algorithm.
+
 ## Notification LED
 
 The PM660L RGB lamp uses the red, green and blue brightness nodes and
