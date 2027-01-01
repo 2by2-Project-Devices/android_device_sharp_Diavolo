@@ -113,6 +113,8 @@ SurfaceFlinger has been idle, even without touch input.
 INTERACTION uses Duration 0 because the DispIdle thread ends the hint
 on idle or timeout. Repeated input extends the HAL wait without issuing
 another DoHint, so a separate JSON timer can expire during a gesture.
+Keep the sustained input floors below the short wake and redraw boosts.
+Check active time as well as frequency. An idle GPU can retain its last rate.
 
 The last value of a `*MinFreq` node in `configs/powerhint.json` is its idle
 value. The HAL writes it at the end of every hint, over the value from

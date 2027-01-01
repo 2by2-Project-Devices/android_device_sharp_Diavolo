@@ -50,7 +50,8 @@ The power HAL briefly raises CPU, GPU and memory bandwidth floors on
 wake and when rendering resumes. Check frame times at 120 Hz after a
 screen-off interval and after a pause with the screen on.
 
-For continuous input, the power HAL releases the interaction boost on
+Continuous input uses lower CPU and GPU floors after the initial boost.
+The power HAL releases the interaction boost on
 display idle or timeout. Test this by typing, navigating home and
 expanding Quick Settings in succession.
 
