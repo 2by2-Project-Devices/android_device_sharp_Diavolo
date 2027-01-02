@@ -98,11 +98,14 @@ replaces it with `configs/thermal_info_config.json`.
 - Only virtual sensors are watched. A watched ADC zone needs write access to its
   trip points, and falls back to polling every 2 seconds without it.
 - CPU junction temperatures stay with the kernel (`cpu*-step`, `gpu-step`).
-- The kernel isolates all four big cores while the battery voltage is low
-  (`vbat_adc`). Keep the 3.4 V of stock instead of the 3.5 V of sdm660-thermal.dtsi:
-  an aged battery drops below 3.5 V in daily use at half charge. This never shows
-  with the charger connected. Write 1 to `battery/input_suspend` to test over USB,
-  and compare `stats/time_in_state_ms` of the `cpu-isolate*` cooling devices.
+- The kernel limits the big cores while the battery voltage is low (`vbat_adc`):
+  1.75 GHz below 3.35 V, two cores below 3.28 V, none below 3.2 V. Do not go back
+  to the single step of stock, which takes all four at 3.4 V and returns them at
+  3.6 V. An aged battery stays below 3.6 V under load at less than about half
+  charge, so they never come back and everything runs on the little cores.
+  This is rarely seen with the charger connected. Write 1 to
+  `battery/input_suspend` to test over USB, and compare
+  `stats/time_in_state_ms` of the `cpu-isolate*` cooling devices.
 
 ## Power
 
